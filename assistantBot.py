@@ -15,6 +15,9 @@ MTA_USERNAME = os.environ["MTA_HTTP_USER"]
 MTA_PASSWORD = os.environ["MTA_HTTP_PASS"]
 DISCORD_TOKEN = os.environ["DISCORD_TOKEN_COMMANDS"]
 ENABLE_RUNCODE = os.getenv("ENABLE_RUNCODE", "false").lower() == "true"
+ACL_ROLE_NAME = os.environ.get("ACL_ROLE_NAME") or "Acl"
+EDIT_RULES_ROLE_NAME = os.environ.get("EDIT_RULES_ROLE_NAME") or "Edit Rules"
+RUNCODE_ROLE_NAME = os.environ.get("RUNCODE_ROLE_NAME") or "Runcode"
 
 RESOURCES = {
     "ranks": os.environ.get("MTA_RESOURCE_NAME") or "discordbot",
@@ -31,7 +34,7 @@ bot = commands.Bot(command_prefix='!', intents=intents)
 
 @bot.command(brief="Give an user specif rank .. !giverank for syntax")
 async def giverank(ctx, username, *,rank):
-    if "Acl" in [role.name for role in ctx.author.roles]:
+    if ACL_ROLE_NAME in [role.name for role in ctx.author.roles]:
         # Your logic for the !giverank command
         url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['ranks']}/call/giveUserRank"
 
@@ -49,7 +52,7 @@ async def giverank(ctx, username, *,rank):
 @bot.command(brief="Remove an user specif rank .. !removerank for syntax")
 async def removerank(ctx, username, *,rank ):
 
-    if "Acl" in [role.name for role in ctx.author.roles]:
+    if ACL_ROLE_NAME in [role.name for role in ctx.author.roles]:
         # Your logic for the !removerank command
         url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['ranks']}/call/removeUserRank"
         data = json.dumps([username, rank])
@@ -70,7 +73,7 @@ async def runcode(ctx, *, code):
     if not ENABLE_RUNCODE:
         await ctx.send("The !runcode command is disabled.")
         return
-    if "Runcode" in [role.name for role in ctx.author.roles]:
+    if RUNCODE_ROLE_NAME in [role.name for role in ctx.author.roles]:
         # Your logic for the !runcode command
         url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['runcode']}/call/httpRun"
 
@@ -152,7 +155,7 @@ async def mtainfo(ctx):
 @bot.command()
 async def addmtarule(ctx, *,rule):
 
-    if "Edit Rules" in [role.name for role in ctx.author.roles]:
+    if EDIT_RULES_ROLE_NAME in [role.name for role in ctx.author.roles]:
         # Your logic for the !removerank command
         url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['main']}/call/UpdateXML"
         data = json.dumps(["rules","",rule])
@@ -170,7 +173,7 @@ async def addmtarule(ctx, *,rule):
 @bot.command()
 async def removemtarule(ctx, *,rule):
 
-    if "Edit Rules" in [role.name for role in ctx.author.roles]:
+    if EDIT_RULES_ROLE_NAME in [role.name for role in ctx.author.roles]:
         # Your logic for the !removerank command
         url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['main']}/call/UpdateXML"
         data = json.dumps(["rules",rule,""])
@@ -189,7 +192,7 @@ async def removemtarule(ctx, *,rule):
 @bot.command()
 async def addadminrule(ctx, *,rule):
 
-    if "Edit Rules" in [role.name for role in ctx.author.roles]:
+    if EDIT_RULES_ROLE_NAME in [role.name for role in ctx.author.roles]:
         # Your logic for the !removerank command
         url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['main']}/call/UpdateXML"
         data = json.dumps(["admin","",rule])
@@ -207,7 +210,7 @@ async def addadminrule(ctx, *,rule):
 @bot.command()
 async def removeadminrule(ctx, *,rule):
 
-    if "Edit Rules" in [role.name for role in ctx.author.roles]:
+    if EDIT_RULES_ROLE_NAME in [role.name for role in ctx.author.roles]:
         # Your logic for the !removerank command
         url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['main']}/call/UpdateXML"
         data = json.dumps(["admin",rule,""])
@@ -225,7 +228,7 @@ async def removeadminrule(ctx, *,rule):
 @bot.command()
 async def addinfo(ctx, *,info):
 
-    if "Edit Rules" in [role.name for role in ctx.author.roles]:
+    if EDIT_RULES_ROLE_NAME in [role.name for role in ctx.author.roles]:
         # Your logic for the !removerank command
         url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['main']}/call/UpdateXML"
         data = json.dumps(["info","",info])
@@ -243,7 +246,7 @@ async def addinfo(ctx, *,info):
 @bot.command()
 async def removeinfo(ctx, *,info):
 
-    if "Edit Rules" in [role.name for role in ctx.author.roles]:
+    if EDIT_RULES_ROLE_NAME in [role.name for role in ctx.author.roles]:
         # Your logic for the !removerank command
         url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['main']}/call/UpdateXML"
         data = json.dumps(["info",info,""])

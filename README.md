@@ -68,10 +68,10 @@ For the status bot:
 For the commands bot:
 
 - Enable **Message Content Intent** in the bot settings in the Discord Developer Portal.
-- The bot checks the author's role **names** for privileged commands:
-  - `Acl` — `!giverank`, `!removerank`
-  - `Edit Rules` — `!addmtarule`, `!removemtarule`, `!addadminrule`, `!removeadminrule`, `!addinfo`, `!removeinfo`
-  - `Runcode` — `!runcode` (only when `ENABLE_RUNCODE=true`)
+- The bot checks the author's role **names** configured via environment variables:
+  - `ACL_ROLE_NAME` (default `Acl`) — `!giverank`, `!removerank`
+  - `EDIT_RULES_ROLE_NAME` (default `Edit Rules`) — `!addmtarule`, `!removemtarule`, `!addadminrule`, `!removeadminrule`, `!addinfo`, `!removeinfo`
+  - `RUNCODE_ROLE_NAME` (default `Runcode`) — `!runcode` (only when `ENABLE_RUNCODE=true`)
 - The commands bot uses `MTA_RESOURCE_NAME` (default `discordbot`, the bundled resource) for rank and rules/info calls, and `MTA_RUNCODE_RESOURCE` (default `runcode`, external resource) for `!runcode`.
 
 ### 4. Run
@@ -99,25 +99,28 @@ python assistantBot.py
 | `STATUS_CHANNEL_ID` | `bot.py` | Channel containing the status message |
 | `STATUS_MESSAGE_ID` | `bot.py` | Message edited by the status bot |
 | `DISCORD_TOKEN_COMMANDS` | `assistantBot.py` | Discord token for the commands bot |
+| `ACL_ROLE_NAME` | `assistantBot.py` | Role name allowed to use rank commands (default `Acl`) |
+| `EDIT_RULES_ROLE_NAME` | `assistantBot.py` | Role name allowed to edit rules/info (default `Edit Rules`) |
+| `RUNCODE_ROLE_NAME` | `assistantBot.py` | Role name allowed to use `!runcode` (default `Runcode`) |
 | `ENABLE_RUNCODE` | `assistantBot.py` | Set to `true` to enable `!runcode` (default `false`) |
 
 ## Commands
 
 | Command | Required role | Description |
 | --- | --- | --- |
-| `!giverank <username> <rank>` | `Acl` | Add a user to an ACL group |
-| `!removerank <username> <rank>` | `Acl` | Remove a user from an ACL group |
-| `!runcode <lua>` | `Runcode` | Run Lua on the server (disabled unless `ENABLE_RUNCODE=true`) |
+| `!giverank <username> <rank>` | `ACL_ROLE_NAME` | Add a user to an ACL group |
+| `!removerank <username> <rank>` | `ACL_ROLE_NAME` | Remove a user from an ACL group |
+| `!runcode <lua>` | `RUNCODE_ROLE_NAME` | Run Lua on the server (disabled unless `ENABLE_RUNCODE=true`) |
 | `!mtarules` | — | Show server rules |
 | `!adminrules` | — | Show admin rules |
 | `!mtainfo` | — | Show server info |
-| `!addmtarule <rule>` / `!removemtarule <rule>` | `Edit Rules` | Add/remove a server rule |
-| `!addadminrule <rule>` / `!removeadminrule <rule>` | `Edit Rules` | Add/remove an admin rule |
-| `!addinfo <info>` / `!removeinfo <info>` | `Edit Rules` | Add/remove a server info entry |
+| `!addmtarule <rule>` / `!removemtarule <rule>` | `EDIT_RULES_ROLE_NAME` | Add/remove a server rule |
+| `!addadminrule <rule>` / `!removeadminrule <rule>` | `EDIT_RULES_ROLE_NAME` | Add/remove an admin rule |
+| `!addinfo <info>` / `!removeinfo <info>` | `EDIT_RULES_ROLE_NAME` | Add/remove a server info entry |
 
 ## Security notes
 
 - `!runcode` executes arbitrary Lua on the server. It is disabled by default; only enable it when you trust everyone with the `Runcode` role.
-- Role-name permission checks are case-sensitive. Renaming one of the roles in Discord changes who can use the corresponding commands.
+- Role-name permission checks are case-sensitive. Update `ACL_ROLE_NAME`, `EDIT_RULES_ROLE_NAME`, or `RUNCODE_ROLE_NAME` in `.env` if your Discord role names differ from the defaults.
 - The MTA HTTP interface uses plain HTTP with Basic Auth. Restrict access to the port and prefer a private network or TLS reverse proxy if traffic crosses untrusted networks.
 - Never commit `.env`; it is ignored by `.gitignore`.
