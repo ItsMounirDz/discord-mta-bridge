@@ -2,6 +2,9 @@
 
 Discord bots that connect to and monitor an MTA:SA (Multi Theft Auto: San Andreas) server.
 
+Context: Built for Arab West Community, an MTA:SA server I owned and developed from scratch (2023). Server-side Lua resources and the Discord integration are both included. The server is no longer live.
+
+
 ## Contents
 
 - `bot.py` — status bot that periodically edits a Discord message with server online/offline state and player count.
@@ -124,3 +127,7 @@ python assistantBot.py
 - Role-name permission checks are case-sensitive. Update `ACL_ROLE_NAME`, `EDIT_RULES_ROLE_NAME`, or `RUNCODE_ROLE_NAME` in `.env` if your Discord role names differ from the defaults.
 - The MTA HTTP interface uses plain HTTP with Basic Auth. Restrict access to the port and prefer a private network or TLS reverse proxy if traffic crosses untrusted networks.
 - Never commit `.env`; it is ignored by `.gitignore`.
+
+
+
+Scope / limitations: Written for one server's resources; adapting it means changing the resource/export names in .env. The bundled discordbot resource is included for reference and expects the MTA HTTP interface. Not a general-purpose framework. Multi-server support and a proper permission system (beyond Discord role names) are out of scope.
