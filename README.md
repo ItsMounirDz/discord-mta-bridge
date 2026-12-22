@@ -2,9 +2,8 @@
 
 Discord bots that connect to and monitor an MTA:SA (Multi Theft Auto: San Andreas) server.
 
-**Context:** Built for Arab West Community, an MTA:SA server I owned and developed from scratch (2023). Server-side Lua resources and the Discord integration are both included. The server is no longer live.
+**Context:** Built for Arab West Community, an MTA:SA server I owned and developed from scratch (2023). Server-side Lua resources and the Discord integration are both included.Screenshots from the live period are unavailable. The server is no longer live.
 
-Screenshots from the live period are unavailable; the server is decommissioned
 
 ## Contents
 
