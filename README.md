@@ -63,7 +63,7 @@ For the status bot:
 
 - Invite it to your server with permission to view the status channel, read message history, and send/edit messages.
 - Send a message as the status bot in the status channel, then copy the channel ID and message ID (enable Developer Mode in Discord to copy IDs).
-- Set `STATUS_CHANNEL_ID`, `STATUS_MESSAGE_ID`, `MTA_RESOURCE_NAME=discordbot`, and `MTA_EXPORTED_FUNCTION_NAME=getPlayersNumber`.
+- Set `STATUS_CHANNEL_ID`, `STATUS_MESSAGE_ID`, and `MTA_EXPORTED_FUNCTION_NAME=getPlayersNumber`. `MTA_RESOURCE_NAME` defaults to `discordbot` and is shared by both bots.
 
 For the commands bot:
 
@@ -72,7 +72,7 @@ For the commands bot:
   - `Acl` — `!giverank`, `!removerank`
   - `Edit Rules` — `!addmtarule`, `!removemtarule`, `!addadminrule`, `!removeadminrule`, `!addinfo`, `!removeinfo`
   - `Runcode` — `!runcode` (only when `ENABLE_RUNCODE=true`)
-- The commands bot currently targets resource names hardcoded in `assistantBot.py`: `awt-discordbot` (rank commands), `awt-main` (rules/info commands), and `runcode` (external resource for `!runcode`).
+- The commands bot uses `MTA_RESOURCE_NAME` (default `discordbot`, the bundled resource) for rank and rules/info calls, and `MTA_RUNCODE_RESOURCE` (default `runcode`, external resource) for `!runcode`.
 
 ### 4. Run
 
@@ -92,8 +92,9 @@ python assistantBot.py
 | `MTA_HTTP_PORT` | both | MTA HTTP interface port (default `22005`) |
 | `MTA_HTTP_USER` | both | MTA HTTP Basic Auth account |
 | `MTA_HTTP_PASS` | both | MTA HTTP Basic Auth password |
-| `MTA_RESOURCE_NAME` | `bot.py` | Resource name for status calls (default `discordbot`) |
+| `MTA_RESOURCE_NAME` | both | Resource name for exported-function calls (default `discordbot`) |
 | `MTA_EXPORTED_FUNCTION_NAME` | `bot.py` | Exported function for player counts (default `getPlayersNumber`) |
+| `MTA_RUNCODE_RESOURCE` | `assistantBot.py` | External resource used by `!runcode` (default `runcode`) |
 | `DISCORD_TOKEN_STATUS` | `bot.py` | Discord token for the status bot |
 | `STATUS_CHANNEL_ID` | `bot.py` | Channel containing the status message |
 | `STATUS_MESSAGE_ID` | `bot.py` | Message edited by the status bot |

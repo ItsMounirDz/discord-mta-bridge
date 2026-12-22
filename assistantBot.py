@@ -16,26 +16,29 @@ MTA_PASSWORD = os.environ["MTA_HTTP_PASS"]
 DISCORD_TOKEN = os.environ["DISCORD_TOKEN_COMMANDS"]
 ENABLE_RUNCODE = os.getenv("ENABLE_RUNCODE", "false").lower() == "true"
 
+RESOURCES = {
+    "ranks": os.environ.get("MTA_RESOURCE_NAME") or "discordbot",
+    "main": os.environ.get("MTA_RESOURCE_NAME") or "discordbot",
+    "runcode": os.environ.get("MTA_RUNCODE_RESOURCE") or "runcode",
+}
 
 intents = discord.Intents.default()
 intents.messages = True
+intents.message_content = True
 
 print("Connected")
-bot = commands.Bot(command_prefix='!')
+bot = commands.Bot(command_prefix='!', intents=intents)
 
 @bot.command(brief="Give an user specif rank .. !giverank for syntax")
 async def giverank(ctx, username, *,rank):
     if "Acl" in [role.name for role in ctx.author.roles]:
         # Your logic for the !giverank command
-        resource_name = "awt-discordbot"
-        exported_function_name = "giveUserRank"
-
-        url = f"http://{SERVER_IP}:{SERVER_PORT}/{RESOURCE_NAME}/call/{EXPORTED_FUNCTION_NAME}"
+        url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['ranks']}/call/giveUserRank"
 
         data = json.dumps([username, rank])
-        auth = requests.auth.HTTPBasicAuth(your_username, your_password)
+        auth = requests.auth.HTTPBasicAuth(MTA_USERNAME, MTA_PASSWORD)
 
-        response = requests.post(url, data=data, auth=auth)
+        response = requests.post(url, data=data, auth=auth, timeout=10)
 
         if response.status_code == 200:
             result = response.json()
@@ -48,15 +51,12 @@ async def removerank(ctx, username, *,rank ):
 
     if "Acl" in [role.name for role in ctx.author.roles]:
         # Your logic for the !removerank command
-        resource_name = "awt-discordbot"
-        exported_function_name = "removeUserRank"
-
-        url = f"http://{server_ip}:{server_port}/{resource_name}/call/{exported_function_name}"
+        url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['ranks']}/call/removeUserRank"
         data = json.dumps([username, rank])
         
-        auth = requests.auth.HTTPBasicAuth(your_username, your_password)
+        auth = requests.auth.HTTPBasicAuth(MTA_USERNAME, MTA_PASSWORD)
 
-        response = requests.post(url, data=data, auth=auth)
+        response = requests.post(url, data=data, auth=auth, timeout=10)
 
         if response.status_code == 200:
             result = response.json()
@@ -72,15 +72,12 @@ async def runcode(ctx, *, code):
         return
     if "Runcode" in [role.name for role in ctx.author.roles]:
         # Your logic for the !runcode command
-        resource_name = "runcode"
-        exported_function_name = "httpRun"
-
-        url = f"http://{server_ip}:{server_port}/{resource_name}/call/{exported_function_name}"
+        url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['runcode']}/call/httpRun"
 
         data = json.dumps([code])
-        auth = requests.auth.HTTPBasicAuth(your_username, your_password)
+        auth = requests.auth.HTTPBasicAuth(MTA_USERNAME, MTA_PASSWORD)
 
-        response = requests.post(url, data=data, auth=auth)
+        response = requests.post(url, data=data, auth=auth, timeout=10)
 
         if response.status_code == 200:
             result = response.json()
@@ -91,15 +88,12 @@ async def runcode(ctx, *, code):
 @bot.command(brief="View MTA:SA Server Rules")
 async def mtarules(ctx):
     # Your logic for the !mtarules command
-    resource_name = "awt-main"
-    exported_function_name = "getFromXML"
-
-    url = f"http://{server_ip}:{server_port}/{resource_name}/call/{exported_function_name}"
+    url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['main']}/call/getFromXML"
 
     data = json.dumps(["rules"])
-    auth = requests.auth.HTTPBasicAuth(your_username, your_password)
+    auth = requests.auth.HTTPBasicAuth(MTA_USERNAME, MTA_PASSWORD)
 
-    response = requests.post(url, data=data, auth=auth)
+    response = requests.post(url, data=data, auth=auth, timeout=10)
 
     if response.status_code == 200:
         response_content = response.content.decode('utf-8')
@@ -115,15 +109,12 @@ async def mtarules(ctx):
 @bot.command(brief="View Administrators Rules")
 async def adminrules(ctx):
     # Your logic for the !mtarules command
-    resource_name = "awt-main"
-    exported_function_name = "getFromXML"
-
-    url = f"http://{server_ip}:{server_port}/{resource_name}/call/{exported_function_name}"
+    url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['main']}/call/getFromXML"
 
     data = json.dumps(["admin"])
-    auth = requests.auth.HTTPBasicAuth(your_username, your_password)
+    auth = requests.auth.HTTPBasicAuth(MTA_USERNAME, MTA_PASSWORD)
 
-    response = requests.post(url, data=data, auth=auth)
+    response = requests.post(url, data=data, auth=auth, timeout=10)
 
     if response.status_code == 200:
         response_content = response.content.decode('utf-8')
@@ -139,15 +130,12 @@ async def adminrules(ctx):
 @bot.command()
 async def mtainfo(ctx):
     # Your logic for the !mtarules command
-    resource_name = "awt-main"
-    exported_function_name = "getFromXML"
-
-    url = f"http://{server_ip}:{server_port}/{resource_name}/call/{exported_function_name}"
+    url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['main']}/call/getFromXML"
 
     data = json.dumps(["info"])
-    auth = requests.auth.HTTPBasicAuth(your_username, your_password)
+    auth = requests.auth.HTTPBasicAuth(MTA_USERNAME, MTA_PASSWORD)
 
-    response = requests.post(url, data=data, auth=auth)
+    response = requests.post(url, data=data, auth=auth, timeout=10)
 
     if response.status_code == 200:
         response_content = response.content.decode('utf-8')
@@ -166,15 +154,12 @@ async def addmtarule(ctx, *,rule):
 
     if "Edit Rules" in [role.name for role in ctx.author.roles]:
         # Your logic for the !removerank command
-        resource_name = "awt-main"
-        exported_function_name = "UpdateXML"
-
-        url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCE_NAME}/call/{EXPORTED_FUNCTION_NAME}"
+        url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['main']}/call/UpdateXML"
         data = json.dumps(["rules","",rule])
         
         auth = requests.auth.HTTPBasicAuth(MTA_USERNAME, MTA_PASSWORD)
 
-        response = requests.post(url, data=data, auth=auth)
+        response = requests.post(url, data=data, auth=auth, timeout=10)
 
         if response.status_code == 200:
             result = response.json()
@@ -187,15 +172,12 @@ async def removemtarule(ctx, *,rule):
 
     if "Edit Rules" in [role.name for role in ctx.author.roles]:
         # Your logic for the !removerank command
-        resource_name = "awt-main"
-        exported_function_name = "UpdateXML"
-
-        url = f"http://{server_ip}:{server_port}/{resource_name}/call/{exported_function_name}"
+        url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['main']}/call/UpdateXML"
         data = json.dumps(["rules",rule,""])
         
-        auth = requests.auth.HTTPBasicAuth(your_username, your_password)
+        auth = requests.auth.HTTPBasicAuth(MTA_USERNAME, MTA_PASSWORD)
 
-        response = requests.post(url, data=data, auth=auth)
+        response = requests.post(url, data=data, auth=auth, timeout=10)
 
         if response.status_code == 200:
             result = response.json()
@@ -209,15 +191,12 @@ async def addadminrule(ctx, *,rule):
 
     if "Edit Rules" in [role.name for role in ctx.author.roles]:
         # Your logic for the !removerank command
-        resource_name = "awt-main"
-        exported_function_name = "UpdateXML"
-
-        url = f"http://{server_ip}:{server_port}/{resource_name}/call/{exported_function_name}"
+        url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['main']}/call/UpdateXML"
         data = json.dumps(["admin","",rule])
         
-        auth = requests.auth.HTTPBasicAuth(your_username, your_password)
+        auth = requests.auth.HTTPBasicAuth(MTA_USERNAME, MTA_PASSWORD)
 
-        response = requests.post(url, data=data, auth=auth)
+        response = requests.post(url, data=data, auth=auth, timeout=10)
 
         if response.status_code == 200:
             result = response.json()
@@ -230,15 +209,12 @@ async def removeadminrule(ctx, *,rule):
 
     if "Edit Rules" in [role.name for role in ctx.author.roles]:
         # Your logic for the !removerank command
-        resource_name = "awt-main"
-        exported_function_name = "UpdateXML"
-
-        url = f"http://{server_ip}:{server_port}/{resource_name}/call/{exported_function_name}"
+        url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['main']}/call/UpdateXML"
         data = json.dumps(["admin",rule,""])
         
-        auth = requests.auth.HTTPBasicAuth(your_username, your_password)
+        auth = requests.auth.HTTPBasicAuth(MTA_USERNAME, MTA_PASSWORD)
 
-        response = requests.post(url, data=data, auth=auth)
+        response = requests.post(url, data=data, auth=auth, timeout=10)
 
         if response.status_code == 200:
             result = response.json()
@@ -251,15 +227,12 @@ async def addinfo(ctx, *,info):
 
     if "Edit Rules" in [role.name for role in ctx.author.roles]:
         # Your logic for the !removerank command
-        resource_name = "awt-main"
-        exported_function_name = "UpdateXML"
-
-        url = f"http://{server_ip}:{server_port}/{resource_name}/call/{exported_function_name}"
+        url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['main']}/call/UpdateXML"
         data = json.dumps(["info","",info])
         
-        auth = requests.auth.HTTPBasicAuth(your_username, your_password)
+        auth = requests.auth.HTTPBasicAuth(MTA_USERNAME, MTA_PASSWORD)
 
-        response = requests.post(url, data=data, auth=auth)
+        response = requests.post(url, data=data, auth=auth, timeout=10)
 
         if response.status_code == 200:
             result = response.json()
@@ -272,15 +245,12 @@ async def removeinfo(ctx, *,info):
 
     if "Edit Rules" in [role.name for role in ctx.author.roles]:
         # Your logic for the !removerank command
-        resource_name = "awt-main"
-        exported_function_name = "UpdateXML"
-
-        url = f"http://{server_ip}:{server_port}/{resource_name}/call/{exported_function_name}"
+        url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['main']}/call/UpdateXML"
         data = json.dumps(["info",info,""])
         
-        auth = requests.auth.HTTPBasicAuth(your_username, your_password)
+        auth = requests.auth.HTTPBasicAuth(MTA_USERNAME, MTA_PASSWORD)
 
-        response = requests.post(url, data=data, auth=auth)
+        response = requests.post(url, data=data, auth=auth, timeout=10)
 
         if response.status_code == 200:
             result = response.json()

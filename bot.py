@@ -20,10 +20,18 @@ HTTP_PORT = int(os.environ.get("MTA_HTTP_PORT") or 22005)  # Default MTA HTTP po
 MTA_USERNAME = os.environ["MTA_HTTP_USER"]
 MTA_PASSWORD = os.environ["MTA_HTTP_PASS"]
 DISCORD_TOKEN = os.environ["DISCORD_TOKEN_STATUS"]
-CHANNEL_ID = os.environ["STATUS_CHANNEL_ID"]
-MESSAGE_ID = os.environ["STATUS_MESSAGE_ID"]
-RESOURCE_NAME = os.environ.get("MTA_RESOURCE_NAME") or "discordbot"
-EXPORTED_FUNCTION_NAME = os.environ.get("MTA_EXPORTED_FUNCTION_NAME") or "getPlayersNumber"  # Default function name if not set
+try:
+    CHANNEL_ID = int(os.environ["STATUS_CHANNEL_ID"])
+    MESSAGE_ID = int(os.environ["STATUS_MESSAGE_ID"])
+except (KeyError, ValueError) as e:
+    raise SystemExit(f"STATUS_CHANNEL_ID and STATUS_MESSAGE_ID must be set to integers: {e}")
+
+RESOURCES = {
+    "status": {
+        "resource": os.environ.get("MTA_RESOURCE_NAME") or "discordbot",
+        "function": os.environ.get("MTA_EXPORTED_FUNCTION_NAME") or "getPlayersNumber",
+    }
+}
 
 
 
@@ -32,7 +40,7 @@ EXPORTED_FUNCTION_NAME = os.environ.get("MTA_EXPORTED_FUNCTION_NAME") or "getPla
 
 async def get_players_number():
     """Fetch the number of players from the server."""
-    url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCE_NAME}/call/{EXPORTED_FUNCTION_NAME}"
+    url = f"http://{SERVER_IP}:{HTTP_PORT}/{RESOURCES['status']['resource']}/call/{RESOURCES['status']['function']}"
     auth = aiohttp.BasicAuth(MTA_USERNAME, MTA_PASSWORD)
 
     try:
@@ -76,12 +84,12 @@ async def check_server():
 async def check_server_status():
     """Check the server status and update the Discord message."""
     server_url = f"mtasa://{SERVER_IP}:{SERVER_PORT}"
-    channel = client.get_channel(int(CHANNEL_ID))
+    channel = client.get_channel(CHANNEL_ID)
     if channel is None:
         print(f"Status channel {CHANNEL_ID} not found")
         return
     try:
-        mm = await channel.fetch_message(int(MESSAGE_ID))
+        mm = await channel.fetch_message(MESSAGE_ID)
     except discord.HTTPException as e:
         print(f"Failed to fetch status message: {e}")
         return
