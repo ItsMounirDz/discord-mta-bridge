@@ -2,7 +2,7 @@
 
 Discord bots that connect to and monitor an MTA:SA (Multi Theft Auto: San Andreas) server.
 
-**Context:** Built for Arab West Community, an MTA:SA server I owned and developed from scratch (2023). Server-side Lua resources and the Discord integration are both included. The server is no longer live.****
+**Context:** Built for Arab West Community, an MTA:SA server I owned and developed from scratch (2023). Server-side Lua resources and the Discord integration are both included. The server is no longer live.
 
 Screenshots from the live period are unavailable; the server is decommissioned
 
@@ -122,10 +122,7 @@ python assistantBot.py
 | `!addadminrule <rule>` / `!removeadminrule <rule>` | `EDIT_RULES_ROLE_NAME` | Add/remove an admin rule |
 | `!addinfo <info>` / `!removeinfo <info>` | `EDIT_RULES_ROLE_NAME` | Add/remove a server info entry |
 
-
-
 ## Scope / limitations: Written for one server's resources; adapting it means changing the resource/export names in .env. The bundled discordbot resource is included for reference and expects the MTA HTTP interface. Not a general-purpose framework. Multi-server support and a proper permission system (beyond Discord role names) are out of scope.
-
 
 ## Security notes
 
