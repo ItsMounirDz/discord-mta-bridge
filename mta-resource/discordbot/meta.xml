@@ -1,0 +1,9 @@
+<meta>
+	<info author="MouNiR.Dz" name="Discord Bot connection" version="1.0" type="script" />
+ <script src="server.lua" type="server" />
+<export function='getFromXML' http='true' />
+<export function='UpdateXML' http='true' />
+<export function='giveUserRank' http='true' />
+<export function='removeUserRank' http='true' />
+<export function='getPlayersNumber' http='true' />
+</meta>
